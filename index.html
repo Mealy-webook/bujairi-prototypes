@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bujairi Terrace · Design options</title>
+  <link rel="icon" href="favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500&family=IBM+Plex+Sans+Arabic:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/shared/brand.css?v=3">
+  <style>
+    body { margin: 0; min-height: 100vh; background: var(--cream); color: var(--ethel); font: 300 16px/1.5 var(--f-body); }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: var(--s10) var(--gutter) var(--s12); }
+    .top { display: flex; align-items: center; gap: var(--s3); margin-bottom: var(--s10); color: var(--ethel); }
+    .top i { width: 1px; height: 40px; background: currentColor; opacity: .3; }
+    .tag { font: 400 12px/1 var(--f-body); letter-spacing: .14em; text-transform: uppercase; color: var(--tan); display: flex; align-items: center; gap: var(--s1); }
+    h1 { font: 400 clamp(40px, 6vw, 80px)/1.05 var(--f-display); letter-spacing: .045em; text-transform: uppercase; margin: var(--s2) 0 var(--s2); }
+    .lede { font-weight: 500; font-size: 18px; margin: 0 0 var(--s8); max-width: 40ch; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s4); }
+    .card { display: grid; grid-template-rows: auto 1fr; background: #fff; box-shadow: 0 1px 0 rgba(98,60,44,.12), 0 20px 40px -24px rgba(98,60,44,.35); transition: transform .5s var(--ease); }
+    .card:hover { transform: translateY(-4px); }
+    .card__img { aspect-ratio: 16 / 10; overflow: hidden; }
+    .card__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
+    .card:hover .card__img img { transform: scale(1.04); }
+    .card__body { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: var(--s3); padding: var(--s3); }
+    .card__k { display: grid; place-items: center; width: 48px; height: 48px; background: var(--ethel); color: var(--cream); font: 400 22px/1 var(--f-display); }
+    .card__name { font: 400 26px/1.1 var(--f-display); letter-spacing: .045em; text-transform: uppercase; }
+    .card__sub { font-size: 14px; margin-top: 4px; }
+    .card__go { font: 500 12px/1 var(--f-body); letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; }
+    .note { margin-top: var(--s8); font-size: 13px; opacity: .75; }
+    @media (max-width: 720px) {
+      .wrap { padding-top: var(--s6); }
+      .top { margin-bottom: var(--s6); }
+      .grid { grid-template-columns: 1fr; }
+      .card__go { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="top">
+      <span class="bj-logo bj-logo--diriyah" role="img" aria-label="Diriyah"></span><i></i>
+      <span class="bj-logo bj-logo--bujairi" role="img" aria-label="Bujairi Terrace"></span>
+    </div>
+    <p class="tag"><span class="bj-tri" aria-hidden="true"></span>Landing page · Design options</p>
+    <h1>Bujairi Terrace</h1>
+    <p class="lede">Two directions for the Bujairi Terrace landing page. Open one to explore it.</p>
+    <div class="grid">
+      <a class="card" href="d/">
+        <div class="card__img"><img src="assets/img/bujairi-spot.jpg" alt="Bujairi Terrace at dusk"></div>
+        <div class="card__body">
+          <span class="card__k">D</span>
+          <div><div class="card__name">Pass-first</div><div class="card__sub">A Diriyah Access pass you can spin, and a stub that tears off.</div></div>
+          <span class="card__go">Open →</span>
+        </div>
+      </a>
+      <a class="card" href="j/">
+        <div class="card__img"><img src="assets/img/golden-hour.jpg" alt="Golden hour in Diriyah"></div>
+        <div class="card__body">
+          <span class="card__k">J</span>
+          <div><div class="card__name">Palm Canopy</div><div class="card__sub">Soft palm-frond shade drifts across the whole page.</div></div>
+          <span class="card__go">Open →</span>
+        </div>
+      </a>
+    </div>
+    <p class="note">Design prototype. Booking links go to the official tickets.bujairi.sa site.</p>
+  </main>
+</body>
+</html>
