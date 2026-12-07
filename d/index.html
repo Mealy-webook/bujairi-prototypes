@@ -13,7 +13,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@300;400;500&family=IBM+Plex+Sans+Arabic:wght@300;400;500&display=swap" rel="stylesheet" />
   <link rel="preload" as="image" href="../assets/img/bujairi-spot.jpg" />
   <link rel="stylesheet" href="../assets/shared/brand.css?v=3" />
-  <link rel="stylesheet" href="style.css?v=1" />
+  <link rel="stylesheet" href="style.css?v=2" />
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -171,13 +171,14 @@
         </header>
 
         <div class="deck" data-deck tabindex="0" role="region" aria-roledescription="card stack" aria-label="Restaurants. Use left and right arrow keys to move through the cards."></div>
+      </div>
 
-        <div class="all">
-          <button class="all__toggle" type="button" data-all-toggle aria-expanded="false" aria-controls="all-list">
-            <span data-all-label>See all 16 as a list</span><span class="plus" aria-hidden="true"></span>
-          </button>
-          <ol class="all__list" id="all-list" data-all hidden></ol>
-        </div>
+      <!-- outside the grid, so the sticky header stops above it -->
+      <div class="wrap all">
+        <button class="all__toggle" type="button" data-all-toggle aria-expanded="false" aria-controls="all-list">
+          <span data-all-label>See all 16 as a list</span><span class="plus" aria-hidden="true"></span>
+        </button>
+        <ol class="all__list" id="all-list" data-all hidden></ol>
       </div>
     </section>
 
