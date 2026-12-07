@@ -62,7 +62,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .bj-switch__label { display: flex; align-items: center; padding: 0 12px; color: var(--sand); border-right: 1px solid rgba(253,250,247,.15); }
 .bj-switch__list { display: flex; }
 .bj-switch__toggle { display: none; }
-.bj-switch a { position: relative; display: grid; place-items: center; width: 28px; height: 36px; transition: background-color .3s, color .3s; }
+.bj-switch a { position: relative; display: grid; place-items: center; min-width: 28px; padding: 0 6px; box-sizing: border-box; height: 36px; transition: background-color .3s, color .3s; }
 .bj-switch a:hover { background: rgba(253,250,247,.12); }
 .bj-switch a.is-current { background: var(--tan); color: var(--msayyan); }
 .bj-switch a span {

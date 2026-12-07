@@ -18,7 +18,8 @@
     .tag { font: 400 12px/1 var(--f-body); letter-spacing: .14em; text-transform: uppercase; color: var(--tan); display: flex; align-items: center; gap: var(--s1); }
     h1 { font: 400 clamp(40px, 6vw, 80px)/1.05 var(--f-display); letter-spacing: .045em; text-transform: uppercase; margin: var(--s2) 0 var(--s2); }
     .lede { font-weight: 500; font-size: 18px; margin: 0 0 var(--s8); max-width: 40ch; }
-    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s4); }
+    .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s4); }
+    @media (max-width: 1040px) and (min-width: 721px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     .card { display: grid; grid-template-rows: auto 1fr; background: #fff; box-shadow: 0 1px 0 rgba(98,60,44,.12), 0 20px 40px -24px rgba(98,60,44,.35); transition: transform .5s var(--ease); }
     .card:hover { transform: translateY(-4px); }
     .card__img { aspect-ratio: 16 / 10; overflow: hidden; }
@@ -46,13 +47,21 @@
     </div>
     <p class="tag"><span class="bj-tri" aria-hidden="true"></span>Landing page · Design options</p>
     <h1>Bujairi Terrace</h1>
-    <p class="lede">Two directions for the Bujairi Terrace landing page. Open one to explore it.</p>
+    <p class="lede">Design directions for the Bujairi Terrace landing page. Open one to explore it.</p>
     <div class="grid">
       <a class="card" href="d/">
         <div class="card__img"><img src="assets/img/bujairi-spot.jpg" alt="Bujairi Terrace at dusk"></div>
         <div class="card__body">
           <span class="card__k">D</span>
           <div><div class="card__name">Pass-first</div><div class="card__sub">A Diriyah Access pass you can spin, and a stub that tears off.</div></div>
+          <span class="card__go">Open →</span>
+        </div>
+      </a>
+      <a class="card" href="d2/">
+        <div class="card__img"><img src="assets/img/turaif-night.jpg" alt="At-Turaif at night"></div>
+        <div class="card__body">
+          <span class="card__k">D2</span>
+          <div><div class="card__name">Pass, revised</div><div class="card__sub">Option D reworked to Diriyah’s feedback, in the diriyah.sa look.</div></div>
           <span class="card__go">Open →</span>
         </div>
       </a>
