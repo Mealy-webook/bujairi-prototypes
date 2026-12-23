@@ -1,0 +1,87 @@
+/* =========================================================
+   Option D3 · Simple page (client round 2, points 2, 3 and 4)
+   - no ticket, no dragging, no smooth-scroll library
+   - one still photo on top, title left, text and buttons right
+   - loads after ../d2/style.css, which holds everything shared
+   ========================================================= */
+html { scroll-behavior: smooth; }
+section[id] { scroll-margin-top: calc(var(--nav-h) - 1px); }
+
+/* ---------- hero ---------- */
+.wide { padding: calc(var(--nav-h) + var(--s2)) 0 var(--s8); }
+.wide__photo { height: clamp(320px, 54svh, 560px); }
+.wide__photo .ix { --x: 24px; }
+.wide__photo img { object-position: 50% 72%; }
+.wide__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--s3); align-items: start; margin-top: var(--s5); }
+.wide__title { grid-column: 1 / span 6; }
+.wide__title .hero__title { font-size: clamp(36px, 4.2vw, 56px); }
+.wide__title .motifs { margin-top: var(--s3); }
+.wide__copy { grid-column: 7 / -1; padding-top: var(--s1); }
+.wide__copy > p { text-wrap: pretty; }
+.wide__copy .hero__cta { margin-top: var(--s4); }
+.wide__copy .hero__meta { margin-top: var(--s4); }
+@media (max-width: 899px) {
+  .wide__photo { height: auto; aspect-ratio: 4 / 3; max-height: 48svh; width: 100%; }
+  .wide__photo .ix { --x: 16px; }
+  .wide__grid { grid-template-columns: minmax(0, 1fr); row-gap: var(--s3); margin-top: var(--s4); }
+  .wide__title, .wide__copy { grid-column: 1; }
+  .wide__copy { padding-top: 0; }
+}
+
+/* ---------- book a table: shared ---------- */
+.tb__type { font-size: 14px; line-height: 1.4; }
+.tb__name { font-family: var(--f-head); font-weight: 700; font-size: 24px; line-height: 1.2; }
+.tb__no { display: block; font-size: 14px; line-height: 1.4; opacity: .8; }
+
+/* 1 · card grid */
+.tg { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s6) var(--s3); }
+.tc { display: flex; flex-direction: column; align-items: flex-start; }
+.tc__pic { width: 100%; aspect-ratio: 4 / 3; margin-bottom: var(--s2); }
+.tc .link { margin-top: auto; }
+.tc[hidden] { display: none; }
+.tg__more { display: flex; justify-content: center; margin-top: var(--s6); }
+@media (max-width: 1023px) { .tg { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 759px) {
+  .tg { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s4) var(--s2); }
+  .tb__name { font-size: 20px; }
+  .tc__pic .ix { --x: 8px; }
+  .tg__more .btn { width: 100%; }
+}
+
+/* 2 · plain list beside one photo */
+.tl { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--s3); }
+.tl__side { grid-column: 1 / span 5; display: flex; flex-direction: column; }
+.tl__pic { flex: 1 1 auto; min-height: 320px; }
+.tl__pic .ix { --x: 20px; position: relative; }
+.tl__list { grid-column: 7 / -1; border-bottom: 1px solid var(--line); }
+.tl__list li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 150px) auto; align-items: center; column-gap: var(--s2); min-height: 56px; border-top: 1px solid var(--line); }
+.tl__list .tb__name { font-size: 20px; }
+@media (max-width: 899px) {
+  .tl { grid-template-columns: minmax(0, 1fr); row-gap: var(--s5); }
+  .tl__side, .tl__list { grid-column: 1; }
+  .tl__pic { flex: none; min-height: 0; aspect-ratio: 4 / 3; }
+  .tl__pic .ix { --x: 16px; }
+}
+@media (max-width: 599px) {
+  .tl__list li { grid-template-columns: minmax(0, 1fr) auto; padding: var(--s1) 0; min-height: 72px; }
+  .tl__list .tb__type { grid-column: 1; grid-row: 2; }
+  .tl__list .link { grid-column: 2; grid-row: 1 / span 2; }
+}
+
+/* 3 · one row that slides (native scrolling) */
+.tr__top { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--s3); margin-bottom: var(--s6); }
+.tr__top .head { margin-bottom: 0; }
+.tr__btns { display: flex; gap: var(--s1); }
+.tr__btns .sq:disabled { opacity: .35; cursor: default; background: none; color: var(--ink); }
+.tr__row {
+  --lead: max(var(--side), calc((100vw - var(--wrap)) / 2));
+  display: flex; gap: var(--s3); overflow-x: auto; padding-inline: var(--lead); scroll-padding-inline: var(--lead);
+  scroll-snap-type: x mandatory; scrollbar-width: none;
+}
+.tr__row::-webkit-scrollbar { display: none; }
+.tr__row .tc { flex: 0 0 min(384px, 78vw); scroll-snap-align: start; }
+.tr__row .tb__name { font-size: 24px; }
+@media (max-width: 899px) { .tr__top { margin-bottom: var(--s5); } }
+@media (max-width: 599px) { .tr__btns { display: none; } }
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

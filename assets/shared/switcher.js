@@ -6,10 +6,11 @@
   const current = (me.dataset.option || 'D').toUpperCase();
   const root = me.dataset.root || './';
   // bumped whenever options change: links always fetch a fresh page, never a saved old one
-  const REV = '6';
+  const REV = '7';
   const OPTIONS = [
     ['D', 'd/', 'Pass-first'],
     ['D2', 'd2/', 'Pass, revised'],
+    ['D3', 'd3/', 'Simple page'],
     ['J', 'j/', 'Palm Canopy'],
   ];
   const cur = OPTIONS.find((o) => o[0] === current) || OPTIONS[0];

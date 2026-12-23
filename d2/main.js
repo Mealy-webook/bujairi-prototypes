@@ -107,11 +107,11 @@
   panelsEl.innerHTML = PANELS.map((p) => `
     <article class="oc">
       <a class="card" href="${p.href}" aria-label="${esc(p.title)}: ${esc(p.label)}">
-        <span class="card__navy" aria-hidden="true">${TRIS}</span>
+        <span class="card__straight" aria-hidden="true">${TRIS}</span>
         <span class="card__frame"><span class="card__img"><img src="${ROOT}${p.img}" alt="" loading="lazy" /></span><span class="card__title">${esc(p.title)}</span></span>
       </a>
       <p class="oc__inc">${esc(p.inc)}</p>
-      <p class="oc__txt">${esc(p.txt)}</p>
+      <p class="oc__txt">${esc(p.txt).replace(/At-Turaif/g, '<span class="nb">$&</span>')}</p>
       <a class="link" href="${p.href}">${esc(p.label)}<i class="arr" aria-hidden="true"></i></a>
     </article>`).join('');
 
@@ -122,7 +122,7 @@
     return `
     <article class="rc" data-i="${i}" aria-label="${esc(r.name)}, ${i + 1} of ${R.length}">
       <div class="rc__media">
-        <span class="rc__cut"><img src="${ROOT}${r.img}" alt="" ${i < 3 ? '' : 'loading="lazy"'} draggable="false" /></span>
+        <span class="ix"><i class="ix__straight"></i><span class="ix__organic"><img src="${ROOT}${r.img}" alt="" ${i < 3 ? '' : 'loading="lazy"'} draggable="false" /></span></span>
         ${no ? `<span class="rc__flag">${esc(r.note)}</span>` : ''}
       </div>
       <div class="rc__body">
@@ -677,9 +677,9 @@
       .from(back, { x: 18, y: -18, duration: 1.2, ease: 'expo.out' }, 0)
       .fromTo(frame, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.2, ease: 'expo.inOut', clearProps: 'clipPath' }, .1)
       .from(img, { scale: 1.25, duration: 1.6, ease: 'expo.out' }, .1);
-    $$('.oc').forEach((oc) => open(oc, $('.card__navy', oc), $('.card__img', oc), $('img', oc)));
+    $$('.oc').forEach((oc) => open(oc, $('.card__straight', oc), $('.card__img', oc), $('img', oc)));
     const t = $('.close__tile');
-    open(t, [$('.tile__navy', t), $('.tile__tan', t)], $('img', t), $('img', t));
+    open(t, $('.ix__straight', t), $('.ix__organic', t), $('img', t));
   }
 
   // newsletter: a prototype, so it points to diriyah.sa instead of sending anything
